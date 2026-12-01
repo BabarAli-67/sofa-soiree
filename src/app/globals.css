@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* -------------------------------------------------------------------------- */
+/* Sofa Soirée design tokens — emerald lacquer, antique gold, bone linen       */
+/* -------------------------------------------------------------------------- */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --color-forest-950: #04201c;
+  --color-forest-900: #072925;
+  --color-forest-850: #0a312c;
+  --color-forest-800: #0d3a34;
+  --color-forest-700: #165451; /* logo ground */
+  --color-forest-600: #1f6a64;
+  --color-forest-500: #2d8278;
+  --color-forest-300: #8fb8ad;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-gold-200: #f6e9bd;
+  --color-gold-300: #efdb98;
+  --color-gold-400: #e8d27f;
+  --color-gold-500: #dfc763; /* logo gold */
+  --color-gold-600: #c9aa45;
+  --color-gold-700: #9a7a26;
+  --color-gold-800: #6e5615;
+
+  --color-bone-50: #fcfaf5;
+  --color-bone-100: #f5f0e5;
+  --color-bone-200: #ebe3d1;
+  --color-bone-300: #dacdb2;
+  --color-bone-400: #b9a98a;
+
+  --color-ink: #0b1714;
+
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-pinyon), "Snell Roundhand", cursive;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swing: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* -------------------------------------------------------------------------- */
+/* Base                                                                        */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 1rem;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  body {
+    background: var(--color-forest-950);
+    color: var(--color-bone-100);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-gold-500);
+    color: var(--color-forest-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Utilities                                                                   */
+/* -------------------------------------------------------------------------- */
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility gold-foil {
+  background: linear-gradient(
+    105deg,
+    #a9862e 0%,
+    #e8d27f 22%,
+    #fff3c4 38%,
+    #dfc763 52%,
+    #9a7a26 74%,
+    #e8d27f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@utility glass-dark {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.02)),
+    rgb(7 41 37 / 0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 18px 40px -18px rgb(0 0 0 / 0.6);
+}
+
+/* The liquid-glass lens that travels the tab bar. */
+.lens {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / 0.32), transparent 55%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
+  backdrop-filter: blur(2px) saturate(210%) brightness(1.25);
+  -webkit-backdrop-filter: blur(2px) saturate(210%) brightness(1.25);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.65),
+    inset 0 -1px 1px rgb(255 255 255 / 0.18),
+    inset 0 0 14px rgb(223 199 99 / 0.28),
+    0 8px 18px -6px rgb(0 0 0 / 0.55);
+  will-change: transform, width;
+}
+.lens::before {
+  /* chromatic fringe on the rim */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 200deg, rgb(223 199 99 / 0.9), rgb(110 220 200 / 0.5), transparent 35%, rgb(255 255 255 / 0.6) 55%, transparent 70%, rgb(223 199 99 / 0.9));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Preloader (runs on pure CSS until hydration so it is never blank)           */
+/* -------------------------------------------------------------------------- */
+
+html:has(#preloader[data-active]) {
+  overflow: hidden;
+}
+
+.pl-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pl-draw 1.5s var(--ease-luxe) forwards;
+}
+.pl-stroke[data-i="1"] { animation-delay: 0.18s; }
+.pl-stroke[data-i="2"] { animation-delay: 0.42s; animation-duration: 0.6s; }
+.pl-stroke[data-i="3"] { animation-delay: 0.08s; animation-duration: 1.8s; }
+
+.pl-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: pl-dot 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) 1.25s forwards;
+}
+
+.pl-word {
+  clip-path: inset(0 100% 0 0);
+  animation: pl-wipe 1.1s var(--ease-luxe) 0.95s forwards;
+}
+
+.pl-fade {
+  opacity: 0;
+  animation: pl-fade 0.8s var(--ease-luxe) 1.5s forwards;
+}
+
+@keyframes pl-draw { to { stroke-dashoffset: 0; } }
+@keyframes pl-dot {
+  0% { opacity: 0; transform: translateY(-260%) scale(0.6); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pl-wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes pl-fade { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-stroke, .pl-dot, .pl-word, .pl-fade {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Fabric textures (configurator + lookbook swatches)                          */
+/* -------------------------------------------------------------------------- */
+
+.tex-velvet {
+  background-image:
+    radial-gradient(120% 90% at 28% 18%, rgb(255 255 255 / 0.34), transparent 52%),
+    radial-gradient(110% 120% at 80% 100%, rgb(0 0 0 / 0.38), transparent 60%);
+}
+.tex-boucle {
+  background-image:
+    radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.42) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 70% 60%, rgb(0 0 0 / 0.16) 0 1.4px, transparent 2px),
+    radial-gradient(120% 120% at 20% 10%, rgb(255 255 255 / 0.22), transparent 60%);
+  background-size: 6px 6px, 7px 7px, 100% 100%;
+}
+.tex-linen {
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.12) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.09) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 120% at 20% 10%, rgb(255 255 255 / 0.18), transparent 60%);
+}
+.tex-chenille {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.1) 0 2px, transparent 2px 5px),
+    radial-gradient(120% 120% at 25% 15%, rgb(255 255 255 / 0.22), transparent 58%),
+    radial-gradient(100% 100% at 90% 100%, rgb(0 0 0 / 0.3), transparent 60%);
+}
+.tex-leather {
+  background-image:
+    radial-gradient(80% 60% at 30% 20%, rgb(255 255 255 / 0.4), transparent 55%),
+    radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.08) 0 0.8px, transparent 1.2px),
+    radial-gradient(120% 120% at 90% 100%, rgb(0 0 0 / 0.45), transparent 60%);
+  background-size: 100% 100%, 4px 4px, 100% 100%;
 }
