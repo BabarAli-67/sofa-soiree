@@ -13,14 +13,16 @@ import { RichText, plainText } from "./rich-text";
 type ChatMsg = { id: number; role: "user" | "assistant"; content: string; pending?: boolean; error?: boolean };
 
 const WELCOME =
-  "Welcome to **Sofa Soirée**! I'm your 24/7 concierge. Ask me about prices, fabrics, custom sizes, or how to find our Johar Town showroom.";
+  "Welcome to **Sofa Soirée**! I'm your 24/7 home furniture concierge. Ask me about beds, sofas, dining sets and tables: prices, custom sizes, fabric and wood finishes, delivery, or how to find our Johar Town showroom.";
 
 const CHIPS = [
-  { label: "L-shape prices", text: "What are your L-shape sofa prices?" },
-  { label: "Fabric options", text: "What fabric options do you have?" },
+  { label: "Bed prices", text: "What do your beds and bed sets cost?" },
+  { label: "Sofas & L-shapes", text: "What are your sofa set and L-shape prices?" },
+  { label: "Dining sets", text: "Which dining sets do you have, and what do they cost?" },
+  { label: "Chairs & coffee tables", text: "Which lounge chairs and coffee tables do you have?" },
+  { label: "Fabrics & wood finishes", text: "What fabric and wood finish options do you have?" },
+  { label: "Delivery & lead time", text: "How long does custom furniture take to make and deliver?" },
   { label: "Timings & location", text: "Where is the showroom and what are your timings?" },
-  { label: "Custom lead time", text: "How long does a custom sofa take to make?" },
-  { label: "Order on WhatsApp", text: "How do I order on WhatsApp?" },
 ];
 
 const SPRING = { type: "spring", stiffness: 380, damping: 32 } as const;
@@ -189,7 +191,7 @@ export function Concierge() {
 
   const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content;
   const handoff = whatsappLink(
-    lastUser ? `Hi Sofa Soirée! I was chatting with your website concierge about: "${lastUser.slice(0, 200)}"` : "Hi Sofa Soirée! I have a question about your sofas.",
+    lastUser ? `Hi Sofa Soirée! I was chatting with your website concierge about: "${lastUser.slice(0, 200)}"` : "Hi Sofa Soirée! I have a question about your furniture.",
   );
   const hasUser = messages.some((m) => m.role === "user");
 
@@ -400,7 +402,7 @@ export function Concierge() {
                   rows={1}
                   value={input}
                   maxLength={1500}
-                  placeholder="Ask about prices, fabrics, sizes…"
+                  placeholder="Ask about beds, sofas, dining, prices…"
                   onChange={(e) => {
                     setInput(e.target.value);
                     const el = e.target;

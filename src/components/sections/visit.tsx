@@ -29,15 +29,15 @@ export function Visit() {
           <Eyebrow className="text-gold-700">Visit the showroom</Eyebrow>
           <SplitHeading
             id="visit-title"
-            text="Come sit on it."
-            italicWords={["sit"]}
+            text="Come try it all."
+            italicWords={["all."]}
             accentClass="italic text-forest-700"
             className="mt-5 font-display text-[clamp(2.6rem,6vw,5.2rem)] leading-[0.98] tracking-[-0.02em]"
           />
           <Reveal delay={0.1}>
             <p className="mt-5 max-w-md leading-relaxed text-forest-950/70">
-              Fabrics feel different in your hands. Drop by Johar Town any day until late — sit on every model, compare swatches and talk
-              sizes with the people who build them.
+              Fabrics and finishes feel different in person. Drop by Johar Town any day until late — try the beds, sofas and dining
+              chairs, compare swatches and wood finishes, and talk sizes with the people who build them.
             </p>
           </Reveal>
 

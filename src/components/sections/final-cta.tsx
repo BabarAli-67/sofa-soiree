@@ -25,18 +25,19 @@ export function FinalCta() {
         <p className="font-script text-4xl text-gold-300 sm:text-5xl">Your evening awaits</p>
         <SplitHeading
           id="cta-title"
-          text="Your soirée starts on the sofa."
+          text="Your soirée starts at home."
           italicWords={["soirée"]}
           className="mt-4 font-display text-[clamp(2.8rem,7vw,6.2rem)] leading-[0.98] tracking-[-0.02em]"
         />
         <Reveal delay={0.15}>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-bone-100/80">
-            Send us your room&rsquo;s measurements and a photo — we&rsquo;ll come back with a silhouette, fabric shortlist and starting price.
+            Send us your room&rsquo;s measurements and a photo — we&rsquo;ll come back with a layout, a fabric and finish shortlist, and a
+            starting price for every piece.
           </p>
         </Reveal>
         <Reveal delay={0.25} className="mt-10 flex flex-wrap justify-center gap-3">
           <a
-            href={whatsappLink("Hi Sofa Soirée! I'd like a quote for a custom sofa.")}
+            href={whatsappLink("Hi Sofa Soirée! I'd like a quote for custom furniture.")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-14 items-center gap-2.5 rounded-full bg-gold-500 px-7 font-semibold text-forest-950 shadow-[0_20px_40px_-16px_rgb(223_199_99/0.6)] transition hover:bg-gold-400"

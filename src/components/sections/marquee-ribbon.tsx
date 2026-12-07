@@ -2,7 +2,8 @@ import { SofaMark } from "@/components/brand/logo";
 
 const ITEMS = [
   "Handcrafted to order",
-  "Custom sizes & fabrics",
+  "Beds · Sofas · Dining",
+  "Custom sizes & finishes",
   "Factory-direct prices",
   "5.0 ★ on Google",
   "Open daily till 11 PM",

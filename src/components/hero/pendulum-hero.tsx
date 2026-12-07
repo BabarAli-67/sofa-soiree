@@ -21,7 +21,7 @@ import { angleFrom, dropIn, pump, rightOfLine, step, type Pt, type Swing } from 
 
 const START_ANGLE = -1.02;
 const IDLE_AMP = 0.045;
-const WA_MSG = "Hi Sofa Soirée! I'd like to discuss a custom sofa.";
+const WA_MSG = "Hi Sofa Soirée! I'd like to discuss custom furniture for my home.";
 
 type Geo = { p: Pt; L: number; lamp: number };
 
@@ -292,7 +292,7 @@ export function PendulumHero() {
     <section
       ref={rootRef}
       id="top"
-      aria-label="Sofa Soirée — custom luxury sofas in Lahore"
+      aria-label="Sofa Soirée — bespoke luxury home furniture in Lahore"
       onPointerMove={onRootMove}
       className="relative isolate overflow-hidden bg-forest-900"
     >
@@ -457,10 +457,10 @@ function HeroFace({
           <div className="relative z-10 lg:col-span-7 xl:col-span-6">
             <p className={`mb-5 flex items-center gap-3 text-[11px] font-semibold tracking-[0.32em] uppercase ${night ? "text-gold-400" : "text-gold-700"}`}>
               <span className={`h-px w-8 ${night ? "bg-gold-500" : "bg-gold-700"}`} />
-              Custom sofa atelier · Johar Town, Lahore
+              Luxury furniture atelier · Johar Town, Lahore
             </p>
             <Heading className="font-display leading-[0.95] tracking-[-0.025em] text-[clamp(2.75rem,6.6vw,6.9rem)]">
-              <span className="block whitespace-nowrap">Sofas made for</span>
+              <span className="block whitespace-nowrap">Rooms made for</span>
               <span className="block whitespace-nowrap italic">
                 {night ? (
                   <span className="gold-foil pr-[0.08em]">long soirées.</span>
@@ -470,26 +470,10 @@ function HeroFace({
               </span>
             </Heading>
             <p className={`mt-6 max-w-[34rem] text-[15px] leading-relaxed sm:text-base ${night ? "text-bone-200/85" : "text-forest-800/85"}`}>
-              Made-to-measure sofas, sectionals and lounge chairs in velvet, bouclé, linen and leather — handcrafted in our
-              Lahore workshop and priced factory-direct.
+              Made-to-measure beds, sofa sets, dining tables and lounge chairs in velvet, bouclé, marble and solid wood — furniture
+              for every room, handcrafted in our Lahore workshop and priced factory-direct.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#design"
-                tabIndex={tab}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToId("design");
-                }}
-                className={`group inline-flex h-13 items-center gap-3 rounded-full pr-2 pl-6 text-[15px] font-semibold transition-all duration-300 ${
-                  night ? "bg-gold-500 text-forest-950 hover:bg-gold-400" : "bg-forest-900 text-bone-50 hover:bg-forest-800"
-                }`}
-              >
-                Design your sofa
-                <span className={`grid size-9 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${night ? "bg-forest-950 text-gold-400" : "bg-gold-500 text-forest-950"}`}>
-                  <ArrowRight className="size-4" />
-                </span>
-              </a>
               <a
                 href="#collections"
                 tabIndex={tab}
@@ -497,11 +481,27 @@ function HeroFace({
                   e.preventDefault();
                   scrollToId("collections");
                 }}
+                className={`group inline-flex h-13 items-center gap-3 rounded-full pr-2 pl-6 text-[15px] font-semibold transition-all duration-300 ${
+                  night ? "bg-gold-500 text-forest-950 hover:bg-gold-400" : "bg-forest-900 text-bone-50 hover:bg-forest-800"
+                }`}
+              >
+                Explore the collection
+                <span className={`grid size-9 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${night ? "bg-forest-950 text-gold-400" : "bg-gold-500 text-forest-950"}`}>
+                  <ArrowRight className="size-4" />
+                </span>
+              </a>
+              <a
+                href="#lookbook"
+                tabIndex={tab}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId("lookbook");
+                }}
                 className={`inline-flex h-13 items-center rounded-full px-6 text-[15px] font-semibold ring-1 transition-colors duration-300 ${
                   night ? "text-bone-50 ring-bone-50/25 hover:bg-bone-50/[0.07]" : "text-forest-900 ring-forest-900/25 hover:bg-forest-900/[0.05]"
                 }`}
               >
-                Explore the collection
+                Shop by room
               </a>
             </div>
             <a

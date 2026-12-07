@@ -1,7 +1,7 @@
 import { PendulumHero } from "@/components/hero/pendulum-hero";
 import { LiquidTabBar } from "@/components/nav/liquid-tab-bar";
 import { MarqueeRibbon } from "@/components/sections/marquee-ribbon";
-import { PictureRail } from "@/components/sections/picture-rail";
+import { ShowroomCatalog } from "@/components/sections/showroom-catalog";
 import { FrostedLookbook } from "@/components/sections/frosted-lookbook";
 import { SwatchBelt } from "@/components/sections/swatch-belt";
 import { Craft } from "@/components/sections/craft";
@@ -17,7 +17,7 @@ export default function Home() {
       <main>
         <PendulumHero />
         <MarqueeRibbon />
-        <PictureRail />
+        <ShowroomCatalog />
         <FrostedLookbook />
         <SwatchBelt />
         <Craft />

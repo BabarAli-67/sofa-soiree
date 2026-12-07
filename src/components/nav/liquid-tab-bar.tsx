@@ -9,7 +9,7 @@ import { useConcierge, useMediaQuery, useRevealed } from "@/lib/store";
 
 const TABS = [
   { id: "top", label: "Home", Icon: HomeGlyph },
-  { id: "collections", label: "Sofas", Icon: GalleryHorizontalEnd },
+  { id: "collections", label: "Catalogue", Icon: GalleryHorizontalEnd },
   { id: "lookbook", label: "Lookbook", Icon: BookOpen },
   { id: "design", label: "Design", Icon: Palette },
   { id: "visit", label: "Visit", Icon: MapPin },

@@ -1,11 +1,16 @@
-import { BUSINESS, DIRECTIONS_URL, whatsappLink } from "@/lib/business";
+import { BUSINESS, DIRECTIONS_URL, whatsappLink, type ShowcaseCategoryId } from "@/lib/business";
 import { Logo } from "@/components/brand/logo";
 import { InstagramIcon, Stars, WhatsAppIcon } from "@/components/ui/icons";
 
-const EXPLORE = [
-  { href: "#collections", label: "Signature wall" },
-  { href: "#lookbook", label: "Lookbook" },
-  { href: "#design", label: "Design your sofa" },
+// Category links open the catalogue on that tab (see ShowroomCatalog).
+const EXPLORE: { href: string; label: string; tab?: ShowcaseCategoryId }[] = [
+  { href: "#collections", label: "Beds", tab: "beds" },
+  { href: "#collections", label: "Sofa sets", tab: "sofa-sets" },
+  { href: "#collections", label: "L-shape sofas", tab: "l-shape" },
+  { href: "#collections", label: "Dining sets", tab: "dining-sets" },
+  { href: "#collections", label: "Chairs & tables", tab: "chairs-tables" },
+  { href: "#lookbook", label: "Room lookbooks" },
+  { href: "#design", label: "Fabrics & finishes" },
   { href: "#craft", label: "How we build" },
   { href: "#visit", label: "Visit us" },
 ];
@@ -18,7 +23,7 @@ export function SiteFooter() {
           <div>
             <Logo variant="full" width={210} />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-bone-200/65">
-              Custom luxury sofas, handcrafted in Lahore — at prices that make sense. {BUSINESS.positioning}.
+              Bespoke beds, sofas and dining furniture, handcrafted in Lahore at prices that make sense. {BUSINESS.positioning}.
             </p>
             <div className="mt-5 flex items-center gap-2 text-sm text-bone-200/80">
               <Stars size={13} className="text-gold-400" /> {BUSINESS.rating.toFixed(1)} on Google · {BUSINESS.reviewCount} reviews
@@ -65,8 +70,8 @@ export function SiteFooter() {
             <h2 className="text-[11px] font-semibold tracking-[0.3em] text-gold-400 uppercase">Explore</h2>
             <ul className="mt-4 space-y-2.5 text-sm text-bone-200/75">
               {EXPLORE.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="hover:text-bone-50">
+                <li key={l.label}>
+                  <a href={l.href} data-showroom-tab={l.tab} className="hover:text-bone-50">
                     {l.label}
                   </a>
                 </li>

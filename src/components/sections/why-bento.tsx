@@ -2,13 +2,16 @@
 
 import Image from "next/image";
 import { ArrowUpRight, Factory, MessageCircle, Moon, Ruler } from "lucide-react";
-import { BUSINESS, PHOTOS, REVIEWS_URL, SAMPLE_REVIEWS, formatPKR, whatsappLink } from "@/lib/business";
+import { BUSINESS, PHOTOS, PRODUCTS, REVIEWS_URL, SAMPLE_REVIEWS, formatPKRExact, whatsappLink, type ShowcaseCategoryId } from "@/lib/business";
 import { openConcierge } from "@/lib/store";
 import { statusCopy, useShowroomStatus } from "@/lib/hours";
 import { Eyebrow, Reveal, SplitHeading } from "@/components/ui/reveal";
 import { GoogleIcon, Stars, WhatsAppIcon } from "@/components/ui/icons";
 
 const tile = "relative overflow-hidden rounded-[26px] p-6 sm:p-7 ring-1 ring-bone-100/10";
+
+/** Lowest listed price in a showroom tab (the same figures the catalogue and the concierge quote). */
+const fromPrice = (tab: ShowcaseCategoryId) => Math.min(...PRODUCTS.filter((p) => p.category === tab).map((p) => p.price));
 
 /** Why Sofa Soirée — proof points as a bento, then a slow ribbon of words from clients. */
 export function WhyBento() {
@@ -74,7 +77,7 @@ export function WhyBento() {
                 </span>
               </div>
               <div aria-hidden className="flex flex-wrap gap-2 text-[13px] font-semibold">
-                {["L-shape prices?", "Velvet colours?", "How long to make?"].map((q) => (
+                {["King bed prices?", "6-seater dining?", "How long to make?"].map((q) => (
                   <span key={q} className="rounded-full bg-forest-950/10 px-3 py-1.5">
                     {q}
                   </span>
@@ -110,7 +113,7 @@ export function WhyBento() {
               <Ruler className="size-6 text-gold-400" />
               <div>
                 <p className="font-display text-2xl leading-tight">Made to measure</p>
-                <p className="mt-1.5 text-sm text-bone-200/65">Any width, depth or corner — sized to your room, not a catalogue.</p>
+                <p className="mt-1.5 text-sm text-bone-200/65">Any bed size, sofa corner or table length — sized to your room, not to stock.</p>
               </div>
             </div>
           </Reveal>
@@ -122,7 +125,8 @@ export function WhyBento() {
               <div>
                 <p className="font-display text-2xl leading-tight">Factory-direct</p>
                 <p className="mt-1.5 text-sm text-bone-200/65">
-                  Built in our own workshop, so sofas start from <span className="text-bone-50">{formatPKR(65_000)}</span>.
+                  Built in our own workshop: sofa sets from <span className="text-bone-50">{formatPKRExact(fromPrice("sofa-sets"))}</span>, beds from{" "}
+                  <span className="text-bone-50">{formatPKRExact(fromPrice("beds"))}</span>.
                 </p>
               </div>
             </div>
@@ -131,7 +135,7 @@ export function WhyBento() {
           {/* whatsapp */}
           <Reveal delay={0.05}>
             <a
-              href={whatsappLink("Hi Sofa Soirée! I'd like to start a custom sofa order.")}
+              href={whatsappLink("Hi Sofa Soirée! I'd like to start a custom furniture order.")}
               target="_blank"
               rel="noopener noreferrer"
               className={`${tile} group flex h-full flex-col justify-between bg-forest-850 transition hover:ring-gold-500/40`}

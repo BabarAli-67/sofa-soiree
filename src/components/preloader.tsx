@@ -6,7 +6,7 @@ import { SOFA_MARK_PATHS, SOFA_MARK_STROKE } from "./brand/sofa-mark-paths";
 import { revealStore } from "@/lib/store";
 import { heroReady } from "@/lib/hero-ready";
 
-const LINES = ["Unrolling the velvet", "Plumping the cushions", "Polishing the brass", "Dimming the lights"];
+const LINES = ["Dressing the bedroom", "Setting the dining table", "Plumping the cushions", "Dimming the lights"];
 
 /**
  * Brand preloader. Its intro runs on pure CSS (see globals.css) so it is alive

@@ -244,7 +244,7 @@ export function SwatchBelt() {
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
           <div className="max-w-2xl">
-            <Eyebrow className="text-gold-400">The Atelier · design your sofa</Eyebrow>
+            <Eyebrow className="text-gold-400">The Atelier · fabrics &amp; finishes</Eyebrow>
             <SplitHeading
               id="atelier-title"
               text="Pick a fabric off the belt."
@@ -253,8 +253,8 @@ export function SwatchBelt() {
             />
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-lg leading-relaxed text-bone-200/80">
-                Fourteen of our most-loved fabrics, always on the move. Stop one with your cursor, drag the belt to spin it, and tap a
-                swatch to re-upholster the sofa. Your estimate updates as you design.
+                Fourteen of our most-loved fabrics for sofas, beds, headboards and dining chairs, always on the move. Stop one with your
+                cursor, drag the belt to spin it, and tap a swatch to try it on a sofa. Your estimate updates as you design.
               </p>
             </Reveal>
           </div>
@@ -416,7 +416,8 @@ export function SwatchBelt() {
           </div>
         </div>
         <p className="mt-4 text-center text-xs text-bone-200/45 md:text-right">
-          Indicative starting estimate for a standard size. Your final quote is confirmed after measurements.
+          Indicative starting estimate for a standard-size sofa. Beds, dining sets and tables come in the same fabrics and walnut,
+          brass or ebony finishes; your final quote is confirmed after measurements.
         </p>
       </div>
     </section>

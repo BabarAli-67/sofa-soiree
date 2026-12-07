@@ -29,20 +29,22 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Sofa Soirée — Custom Luxury Sofas in Johar Town, Lahore",
+  title: "Sofa Soirée — Luxury Home Furniture in Johar Town, Lahore",
   description:
-    "Made-to-measure sofas, sectionals and armchairs handcrafted in Lahore. Visit the Sofa Soirée showroom on PIA Main Boulevard, Johar Town — open daily until 11 PM. 5.0★ on Google.",
+    "Bespoke beds, sofa sets, L-shape sofas, dining sets, lounge chairs and coffee tables, handcrafted in Lahore. Visit the Sofa Soirée showroom on PIA Main Boulevard, Johar Town — open daily until 11 PM. 5.0★ on Google.",
   keywords: [
-    "custom sofa Lahore",
-    "sofa showroom Johar Town",
-    "L shape sofa Lahore",
     "luxury furniture Lahore",
-    "sofa manufacturer Lahore",
+    "custom furniture Lahore",
+    "bed sets Lahore",
+    "dining table Lahore",
+    "sofa sets Lahore",
+    "L shape sofa Lahore",
+    "furniture showroom Johar Town",
     "Sofa Soiree",
   ],
   openGraph: {
-    title: "Sofa Soirée — Luxury & Affordable Custom Sofas, Lahore",
-    description: "Handcrafted, made-to-measure sofas at factory-direct prices. Johar Town showroom, open daily till 11 PM.",
+    title: "Sofa Soirée — Luxury & Affordable Home Furniture, Lahore",
+    description: "Handcrafted beds, sofas and dining sets, made to measure at factory-direct prices. Johar Town showroom, open daily till 11 PM.",
     type: "website",
     locale: "en_PK",
   },

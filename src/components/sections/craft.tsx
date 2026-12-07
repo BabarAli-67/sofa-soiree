@@ -11,28 +11,28 @@ const STEPS: { n: string; title: string; kicker: string; body: string; photo: Ph
     n: "01",
     kicker: "Consult",
     title: "Sit, sketch, swatch.",
-    body: "Visit the Johar Town showroom any evening until 11 PM, or send us a photo of your room on WhatsApp. We take measurements, sketch the silhouette and shortlist fabrics with you.",
+    body: "Visit the Johar Town showroom any evening until 11 PM, or send us a photo of your room on WhatsApp. We measure the room, sketch each piece and shortlist fabrics and wood finishes with you.",
     photo: "sketches",
   },
   {
     n: "02",
     kicker: "Frame",
     title: "A frame built to last.",
-    body: "Every piece starts as a seasoned hardwood frame, cut and braced in our own workshop — so a custom size costs you no more in strength than a standard one.",
+    body: "Every bed, sofa and dining chair starts as a seasoned hardwood frame, cut and braced in our own workshop — so a custom size costs you no more in strength than a standard one.",
     photo: "woodwork",
   },
   {
     n: "03",
     kicker: "Upholstery",
     title: "Tailored, not just covered.",
-    body: "Layered foam for the sit you chose, then fabric cut and stitched by hand — piping, channels and tufting finished the way a tailor would finish a jacket.",
+    body: "Layered foam for the comfort you chose, then fabric cut and stitched by hand — headboards, seats and cushions piped, channelled and tufted the way a tailor would finish a jacket.",
     photo: "workshopChair",
   },
   {
     n: "04",
     kicker: "Delivered",
     title: "Placed, plumped, perfect.",
-    body: "We deliver across Lahore and place the sofa in your room. Most pieces are ready in two to three weeks, depending on size and fabric.",
+    body: "We deliver across Lahore and set every piece in place, from the bed to the dining chairs. Most pieces are ready in two to three weeks, depending on size and fabric.",
     photo: "velvetLiving",
   },
 ];
@@ -65,8 +65,8 @@ export function Craft() {
           </div>
           <Reveal delay={0.1}>
             <p className="max-w-md leading-relaxed text-forest-950/70 lg:ml-auto">
-              No warehouse stock, no one-size-fits-all. Every Sofa Soirée piece is built to order in our own workshop — here is how a
-              sketch becomes the sofa you come home to.
+              No warehouse stock, no one-size-fits-all. Every Sofa Soirée bed, sofa and dining set is built to order in our own
+              workshop — here is how a sketch becomes the furniture you come home to.
             </p>
           </Reveal>
         </div>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight, FolderOpen, FolderClosed } from "lucide-react";
-import { COLLECTIONS, PHOTOS, formatPKR, whatsappLink, type Collection } from "@/lib/business";
+import { COLLECTIONS, PHOTOS, PRODUCTS, formatPKRExact, whatsappLink, type Collection, type Product } from "@/lib/business";
 import { Eyebrow, Reveal, SplitHeading } from "@/components/ui/reveal";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { openConcierge, usePrefersReducedMotion } from "@/lib/store";
@@ -24,7 +24,8 @@ const STACK = [
 ];
 
 /**
- * THE LOOKBOOK — a frosted-plastic folder per mood. The folder leans toward
+ * THE LOOKBOOK — a frosted-plastic folder per room of the house (living,
+ * bedroom, dining, lounge corner). The folder leans toward
  * the pointer while a sheen crosses it; opening it unclips the binder clip,
  * swings the cover on its spine and fans the prints out across the table.
  */
@@ -32,6 +33,7 @@ export function FrostedLookbook() {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const c = COLLECTIONS[active];
+  const pieces = c.pieces.map((id) => PRODUCTS.find((p) => p.id === id)).filter((p): p is Product => !!p);
 
   const pick = (i: number) => {
     if (i === active) return;
@@ -40,7 +42,7 @@ export function FrostedLookbook() {
   };
 
   return (
-    <section id="lookbook" aria-labelledby="lookbook-title" className="grain relative overflow-hidden bg-bone-100 py-24 text-forest-950 sm:py-32">
+    <section id="lookbook" aria-labelledby="lookbook-title" className="grain relative overflow-clip bg-bone-100 py-24 text-forest-950 sm:py-32">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -54,18 +56,19 @@ export function FrostedLookbook() {
           <Eyebrow className="text-gold-700">The Lookbook</Eyebrow>
           <SplitHeading
             id="lookbook-title"
-            text="Four moods. One atelier."
-            italicWords={["One", "atelier."]}
+            text="Four rooms. One studio."
+            italicWords={["One", "studio."]}
             accentClass="italic text-gold-700"
             className="mt-5 font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[1] tracking-[-0.02em]"
           />
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-md leading-relaxed text-forest-900/75">
-              Each folder holds a mood we build again and again — open one to fan out the prints and the fabrics behind it.
+              Living room, bedroom, dining room and the corner chair: each folder holds a complete room we furnish end to end. Open one to fan
+              out the setups and the materials behind them.
             </p>
           </Reveal>
 
-          <div role="tablist" aria-label="Collections" className="mt-10 divide-y divide-forest-950/10 border-y border-forest-950/10">
+          <div role="tablist" aria-label="Rooms" className="mt-10 divide-y divide-forest-950/10 border-y border-forest-950/10">
             {COLLECTIONS.map((col, i) => {
               const on = i === active;
               return (
@@ -109,12 +112,21 @@ export function FrostedLookbook() {
               className="mt-8"
             >
               <p className="max-w-md leading-relaxed text-forest-900/80">{c.description}</p>
+              <p className="mt-6 text-[10px] font-bold tracking-[0.24em] text-forest-900/55 uppercase">In this room</p>
+              <ul role="list" className="mt-2 max-w-md divide-y divide-forest-950/10 border-y border-forest-950/10 text-sm">
+                {pieces.map((p) => (
+                  <li key={p.id} className="flex items-baseline justify-between gap-4 py-2.5">
+                    <span className="text-forest-900/80">{p.name}</span>
+                    <span className="shrink-0 font-semibold text-forest-950 tabular-nums">{formatPKRExact(p.price)}</span>
+                  </li>
+                ))}
+              </ul>
               <p className="mt-4 text-sm text-forest-900/60">
-                From <span className="font-display text-xl text-forest-950">{formatPKR(c.from)}</span>
+                Pieces from <span className="font-display text-xl text-forest-950">{formatPKRExact(c.from)}</span>
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href={whatsappLink(`Hi Sofa Soirée! Please share more of your ${c.name} collection.`)}
+                  href={whatsappLink(`Hi Sofa Soirée! Please share your ${c.name} lookbook and the pieces in it.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-forest-950 px-5 text-sm font-semibold text-bone-50 transition hover:bg-forest-800"
@@ -123,7 +135,7 @@ export function FrostedLookbook() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => openConcierge(`What sofas do you make in the ${c.name} style, and what do they cost?`, true)}
+                  onClick={() => openConcierge(c.ask, true)}
                   className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold ring-1 ring-forest-950/20 transition hover:bg-forest-950/5"
                 >
                   Ask the concierge <ArrowUpRight className="size-4" />
@@ -133,7 +145,9 @@ export function FrostedLookbook() {
           </AnimatePresence>
         </div>
 
-        <div className="lg:col-span-7">
+        {/* on tall desktop screens the folder stays in view while the room details scroll past,
+            centred in the space above the bottom tab bar */}
+        <div className="lg:col-span-7 lg:self-start lg:[@media(min-height:780px)]:sticky lg:[@media(min-height:780px)]:top-[calc(50vh-360px)]">
           <div id="lookbook-stage" role="tabpanel" aria-label={`${c.name} lookbook`} className="relative">
             <AnimatePresence mode="popLayout" initial={false}>
               <Folder key={c.id} collection={c} open={open} onToggle={() => setOpen((o) => !o)} />
@@ -252,7 +266,7 @@ function Folder({ collection: c, open, onToggle }: { collection: Collection; ope
           animate={open ? { x: "48%", y: "34%", rotate: -7, opacity: 1 } : { x: "0%", y: "0%", rotate: 0, opacity: 0 }}
           transition={{ duration: 0.8 * dur, ease: EASE, delay: open ? 0.85 * dur : 0 }}
         >
-          <p className="text-[9px] font-bold tracking-[0.22em] text-forest-900/60 uppercase">Fabric story</p>
+          <p className="text-[9px] font-bold tracking-[0.22em] text-forest-900/60 uppercase">Material story</p>
           <div className="mt-2 grid grid-cols-4 gap-1.5">
             {c.swatches.map((s) => (
               <span key={s} className="tex-velvet aspect-square rounded-[3px]" style={{ backgroundColor: s }} />
@@ -326,7 +340,7 @@ function Folder({ collection: c, open, onToggle }: { collection: Collection; ope
         className="absolute bottom-2 left-1/2 z-50 inline-flex h-12 -translate-x-1/2 items-center gap-2 rounded-full bg-forest-950 px-5 text-sm font-semibold text-bone-50 shadow-lg transition hover:bg-forest-800"
       >
         {open ? <FolderClosed className="size-4" /> : <FolderOpen className="size-4 text-gold-400" />}
-        {open ? "Close the folder" : `Open ${c.name}`}
+        {open ? "Close the folder" : `Open the ${c.name}`}
       </button>
     </motion.div>
   );

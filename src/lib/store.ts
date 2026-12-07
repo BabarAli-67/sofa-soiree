@@ -41,7 +41,7 @@ export function closeConcierge() {
   conciergeStore.set((s) => ({ ...s, open: false }));
 }
 
-/* Configurator preselect (e.g. "Customise this" from the gallery wall). */
+/* Configurator preselect (e.g. "Customize" on a showroom catalogue card). */
 export const atelierStore = createStore<{ shape?: string; fabric?: string; nonce: number }>({ nonce: 0 });
 
 /* Generic hooks */
